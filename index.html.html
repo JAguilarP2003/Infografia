@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía Tutoría 4</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=VT323&display=swap');
+
+  :root {
+    --bg:        #020b05;
+    --panel:     #050f08;
+    --border:    #00ff41;
+    --border2:   #ff4444;
+    --border3:   #ffd700;
+    --text:      #c8ffd4;
+    --green:     #00ff41;
+    --red:       #ff4444;
+    --yellow:    #ffd700;
+    --cyan:      #00e5ff;
+    --purple:    #bf5fff;
+    --dim:       #3a7a46;
+    --scanline:  rgba(0,255,65,0.03);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* scanlines overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      var(--scanline) 2px,
+      var(--scanline) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    border: 1px solid var(--green);
+    background: var(--panel);
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,255,65,.05) 0%, transparent 60%);
+  }
+  .header-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(18px, 3.5vw, 36px);
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(0,255,65,.6), 0 0 40px rgba(0,255,65,.3);
+    line-height: 1.2;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 10px;
+    letter-spacing: 2px;
+  }
+  .blink { animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── GRID ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* ── PANEL ── */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    position: relative;
+    padding: 0;
+  }
+  .panel.red   { border-color: var(--red); }
+  .panel.yellow{ border-color: var(--yellow); }
+  .panel.cyan  { border-color: var(--cyan); }
+  .panel.purple{ border-color: var(--purple); }
+
+  .panel-bar {
+    background: var(--green);
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 12px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .panel.red    .panel-bar { background: var(--red); }
+  .panel.yellow .panel-bar { background: var(--yellow); }
+  .panel.cyan   .panel-bar { background: var(--cyan); }
+  .panel.purple .panel-bar { background: var(--purple); }
+
+  .panel-bar .controls { display: flex; gap: 6px; }
+  .panel-bar .controls span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.5);
+    display: inline-block;
+  }
+
+  .panel-body {
+    padding: 14px 16px 16px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .prompt {
+    color: var(--green);
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .prompt::before { content: '> '; }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .panel.red    h2 { color: var(--red); }
+  .panel.yellow h2 { color: var(--yellow); }
+  .panel.cyan   h2 { color: var(--cyan); }
+  .panel.purple h2 { color: var(--purple); }
+
+  p, li { font-size: 13px; line-height: 1.6; color: var(--text); }
+  ul { padding-left: 16px; }
+  ul li { margin-bottom: 3px; }
+  ul li::marker { color: var(--green); }
+
+  .tag {
+    display: inline-block;
+    border: 1px solid var(--dim);
+    color: var(--dim);
+    font-size: 10px;
+    padding: 2px 7px;
+    margin: 2px;
+    letter-spacing: 1px;
+  }
+  .tag.green  { border-color: var(--green); color: var(--green); }
+  .tag.red    { border-color: var(--red);   color: var(--red); }
+  .tag.yellow { border-color: var(--yellow);color: var(--yellow); }
+  .tag.cyan   { border-color: var(--cyan);  color: var(--cyan); }
+  .tag.purple { border-color: var(--purple);color: var(--purple); }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #000;
+    border: 1px solid #1a4a1a;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 8px 0;
+    color: #7fff7f;
+    overflow-x: auto;
+  }
+  .code-block .bad  { color: var(--red); }
+  .code-block .good { color: var(--green); }
+  .code-block .comment { color: #4a8a4a; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid #0d2e0d;
+    margin: 10px 0;
+  }
+
+  /* ── THREAT LOG ── */
+  .threat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid #0d2e0d;
+  }
+  .threat-row:last-child { border-bottom: none; }
+  .threat-name {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .threat-name::before { content: '⚠'; color: var(--red); flex-shrink: 0; }
+  .threat-code {
+    font-size: 10px;
+    color: #5a9a5a;
+    margin-top: 2px;
+    padding-left: 18px;
+  }
+  .threat-meta { font-size: 11px; }
+  .risk { color: var(--text); }
+  .risk span { color: var(--red); }
+  .impact { color: var(--text); }
+  .impact span { color: var(--yellow); }
+
+  /* ── TOOL LOGOS ── */
+  .tools-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .tool-card {
+    background: #020b02;
+    border: 1px solid #1a3a1a;
+    padding: 14px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: border-color .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,255,65,.03) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .tool-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 12px rgba(0,255,65,.15);
+  }
+  .tool-card img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(0,255,65,.2));
+    transition: filter .2s, transform .2s;
+  }
+  .tool-card:hover img {
+    filter: drop-shadow(0 0 10px rgba(0,255,65,.5));
+    transform: scale(1.08);
+  }
+  .tool-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+  .tool-desc {
+    font-size: 9.5px;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .tool-tag {
+    font-size: 8.5px;
+    border: 1px solid currentColor;
+    padding: 1px 5px;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* ── SDLC PHASES ── */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .phase-card {
+    border: 1px solid #0d3a0d;
+    padding: 10px;
+    position: relative;
+    background: #020b02;
+  }
+  .phase-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #0d3a0d;
+    position: absolute;
+    top: 6px;
+    right: 10px;
+  }
+  .phase-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .phase-card ul { padding-left: 12px; }
+  .phase-card li { font-size: 10.5px; line-height: 1.5; }
+
+  /* ── PENTESTING ── */
+  .pent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .pent-col h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* ── ETHICS BOX ── */
+  .ethics-box {
+    border: 1px solid var(--yellow);
+    background: rgba(255,215,0,.04);
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .ethics-box p { font-size: 12px; color: var(--yellow); }
+  .ethics-box strong { color: var(--red); }
+
+  /* ── DEVSECOPS BANNER ── */
+  .devsecops-banner {
+    background: linear-gradient(90deg, #020b05 0%, #051a08 50%, #020b05 100%);
+    border: 1px solid var(--green);
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .devsecops-banner .eq {
+    font-family: 'VT323', monospace;
+    font-size: clamp(16px, 2.5vw, 24px);
+    color: var(--green);
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px rgba(0,255,65,.5);
+  }
+  .devsecops-banner .eq span { color: var(--cyan); }
+  .devsecops-banner .eq .plus { color: var(--yellow); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 14px;
+    border-top: 1px solid #0d2e0d;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 2px;
+    margin-top: 16px;
+  }
+
+  /* glow on panels */
+  .panel.green-glow { box-shadow: 0 0 15px rgba(0,255,65,.08); }
+  .panel.red-glow   { box-shadow: 0 0 15px rgba(255,68,68,.08); }
+
+  @media(max-width: 700px){
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .phases-grid      { grid-template-columns: 1fr 1fr; }
+    .pent-grid        { grid-template-columns: 1fr; }
+    .threat-row       { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="header">
+    <div class="header-label">// SISTEMA INICIADO — CARGANDO MÓDULOS...</div>
+    <h1>CÓDIGO SEGURO Y VECTORES DE ATAQUE <span class="blink">█</span></h1>
+    <div class="header-sub">[ · CIBERSEGURIDAD APLICADA · ]</div>
+  </header>
+
+  <!-- ══════════════ ROW 1: Código Seguro + SDLC ══════════════ -->
+  <div class="grid-2">
+
+    <!-- MÓDULO 01 -->
+    <div class="panel green-glow">
+      <div class="panel-bar">
+        <span>MÓDULO 01 :: CÓDIGO SEGURO</span>
+        <div class="controls"><span></span><span></span><span></span></div>
+      </div>
+      <div class="panel-body">
+        <p class="prompt" style="color:var(--cyan)">DEFINICIÓN</p>
+        <p style="margin-bottom:10px;font-size:12px;">Desarrollo de software que <span style="color:var(--green)">previene vulnerabilidades desde el diseño</span>, integrando prácticas de seguridad en todo el ciclo SDLC.</p>
+        <hr class="divider">
+        <p class="prompt">PRINCIPIOS CLAVE</p>
+        <ul>
+          <li>Principio de <span style="color:var(--green)">menor privilegio</span></li>
+          <li>Validación y <span style="color:var(--green)">sanitización</span> de entradas</li>
+          <li>Manejo de errores seguro (<em>Fail Secure</em>)</li>
+          <li>Evitar credenciales <em>hardcodeadas</em></li>
+          <li>Actualización de dependencias</li>
+          <li>Defensa en profundidad</li>
+        </ul>
+        <hr class="divider">
+        <div>
+          <span class="tag green">Secure SDLC</span>
+          <span class="tag cyan">DevSecOps</span>
+          <span class="tag yellow">OWASP Top 10</span>
+          <span class="tag">Zero Trust</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SDLC FASES -->
+    <div class="panel cyan">
+      <div class="panel-bar">
+        <span>MÓDULO 01b :: CICLO DE VIDA SDLC</span>
+        <div class="controls"><span></span><span></span><span></span></div>
+      </div>
+      <div class="panel-body">
+        <div class="phases-grid">
+          <div class="phase-card">
+            <div class="phase-num">01</div>
+            <div class="phase-title">REQUERIMIENTOS</div>
+            <ul>
+              <li>Definir requisitos de seguridad</li>
+              <li>Análisis de riesgos</li>
+              <li>OWASP ASVS / NIST</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">02</div>
+            <div class="phase-title">DISEÑO</div>
+            <ul>
+              <li>Arquitectura Zero Trust</li>
+              <li>Modelado de amenazas</li>
+              <li>STRIDE / DFD</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">03</div>
+            <div class="phase-title">DESARROLLO</div>
+            <ul>
+              <li>Consultas parametrizadas</li>
+              <li>HTTPS / TLS</li>
+              <li>Gestión de sesiones</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">04</div>
+            <div class="phase-title">PRUEBAS</div>
+            <ul>
+              <li>SAST / DAST</li>
+              <li>Fuzzing</li>
+              <li>Pentesting</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">05</div>
+            <div class="phase-title">DESPLIEGUE</div>
+            <ul>
+              <li>CI/CD seguro</li>
+              <li>Gestión de secretos</li>
+              <li>WAF / Firewall</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">06</div>
+            <div class="phase-title">OPERACIONES</div>
+            <ul>
+              <li>Monitoreo continuo</li>
+              <li>Gestión de logs / SIEM</li>
+              <li>Respuesta a incidentes</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Código comparativo -->
+        <div class="code-block" style="margin-top:12px;">
+<span class="comment">// ✗ INSEGURO — SQL Injection</span>
+<span class="bad">"SELECT * FROM users WHERE id='" + input + "'"</span>
+
+<span class="comment">// ✓ SEGURO — consulta parametrizada</span>
+<span class="good">db.query("SELECT * FROM users WHERE id=?", [input])</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid-2 -->
+
+  <!-- ══════════════ DEVSECOPS BANNER ══════════════ -->
+  <div class="devsecops-banner">
+    <div class="eq">
+      DevSecOps <span class="plus">=</span>
+      <span>DESARROLLO</span>
+      <span class="plus"> + </span>
+      <span style="color:var(--red)">SEGURIDAD</span>
+      <span class="plus"> + </span>
+      <span style="color:var(--yellow)">OPERACIONES</span>
+    </div>
+    <div style="font-size:11px;color:var(--dim);margin-top:6px;letter-spacing:2px;">La seguridad deja de ser una fase final — se convierte en actividad continua</div>
+  </div>
+
+  <!-- ══════════════ MÓDULO 02 — VECTORES DE ATAQUE ══════════════ -->
+  <div class="panel red red-glow" style="margin-bottom:16px;">
+    <div class="panel-bar">
+      <span>MÓDULO 02 :: VECTORES DE ATAQUE — THREAT LOG SCAN OUTPUT</span>
+      <div class="controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="panel-body">
+
+      <div class="threat-row">
+        <div>
+          <div class="threat-name">Inyección de código (SQLi / XSS)</div>
+          <div class="threat-code">query("SELECT * FROM users WHERE id='" + input + "'")</div>
+        </div>
+        <div class="threat-meta">
+          <div class="risk">RIESGO: <span>Ejecución de comandos no autorizados</span></div>
+          <div class="impact">IMPACTO: <span style="color:var(--yellow)">Robo o manipulación de datos</span></div>
+        </div>
+      </div>
+
+      <div class="threat-row">
+        <div>
+          <div class="threat-name">Pérdida de autenticación</div>
+          <div class="threat-code">tokens = "secret_value"; // hardcodeado</div>
+        </div>
+        <div class="threat-meta">
+          <div class="risk">RIESGO: <span>Robo de credenciales</span></div>
+          <div class="impact">IMPACTO: <span style="color:var(--yellow)">Acceso no autorizado</span></div>
+        </div>
+      </div>
+
+      <div class="threat-row">
+        <div>
+          <div class="threat-name">Pérdida de controles de acceso</div>
+          <div class="threat-code">GET /admin  // sin validación de rol</div>
+        </div>
+        <div class="threat-meta">
+          <div class="risk">RIESGO: <span>Manipulación de permisos</span></div>
+          <div class="impact">IMPACTO: <span style="color:var(--yellow)">Escalamiento de privilegios</span></div>
+        </div>
+      </div>
+
+      <div class="threat-row">
+        <div>
+          <div class="threat-name">Componentes con vulnerabilidades</div>
+          <div class="threat-code">npm install outdated-library@1.0</div>
+        </div>
+        <div class="threat-meta">
+          <div class="risk">RIESGO: <span>Explotación de bugs conocidos</span></div>
+          <div class="impact">IMPACTO: <span style="color:var(--yellow)">Compromiso del sistema</span></div>
+        </div>
+      </div>
+
+      <div class="threat-row">
+        <div>
+          <div class="threat-name">Registros y monitoreo insuficiente</div>
+          <div class="threat-code">// Sin alertas en múltiples login fallidos</div>
+        </div>
+        <div class="threat-meta">
+          <div class="risk">RIESGO: <span>Ataques no detectados</span></div>
+          <div class="impact">IMPACTO: <span style="color:var(--yellow)">Persistencia de amenazas</span></div>
+        </div>
+      </div>
+
+      <div class="threat-row">
+        <div>
+          <div class="threat-name">Deserialización insegura</div>
+          <div class="threat-code">eval(received_data); // NUNCA HACER ESTO</div>
+        </div>
+        <div class="threat-meta">
+          <div class="risk">RIESGO: <span>Ejecución de código remoto</span></div>
+          <div class="impact">IMPACTO: <span style="color:var(--yellow)">Toma de control del servidor</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════ ROW 3: Pentesting + Herramientas ══════════════ -->
+  <div class="grid-2">
+
+    <!-- PENTESTING -->
+    <div class="panel yellow">
+      <div class="panel-bar">
+        <span>MÓDULO 03 :: PENTESTING</span>
+        <div class="controls"><span></span><span></span><span></span></div>
+      </div>
+      <div class="panel-body">
+        <div class="pent-grid">
+          <div class="pent-col">
+            <h3>OBJETIVOS</h3>
+            <ul>
+              <li>Identificar vulnerabilidades antes que atacantes</li>
+              <li>Validar efectividad de controles</li>
+              <li>Evaluar respuesta del equipo de seguridad</li>
+              <li>Simular ataques reales autorizados</li>
+            </ul>
+            <hr class="divider">
+            <h3>TIPOS DE PRUEBA</h3>
+            <ul>
+              <li><span style="color:var(--green)">SAST</span> — análisis estático</li>
+              <li><span style="color:var(--cyan)">DAST</span> — análisis dinámico</li>
+              <li><span style="color:var(--yellow)">Fuzzing</span></li>
+              <li><span style="color:var(--purple)">Escaneo CVE</span></li>
+            </ul>
+          </div>
+          <div class="pent-col">
+            <h3>BENEFICIOS</h3>
+            <ul>
+              <li>Reduce riesgo de brechas de datos</li>
+              <li>Mejora cumplimiento normativo</li>
+              <li>Protege datos sensibles</li>
+              <li>Disminuye costos de incidentes</li>
+              <li>Aumenta confianza del usuario</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ethics-box">
+          <p><strong>⚖ ÉTICA — FUNDAMENTAL:</strong> El pentesting requiere <strong>autorización escrita explícita</strong>. Sin permiso es <strong>ilegal</strong>. Debe ser ético y respetar los límites definidos en el contrato.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERRAMIENTAS CON LOGOS REALES -->
+    <div class="panel purple">
+      <div class="panel-bar">
+        <span>MÓDULO 03b :: HERRAMIENTAS PRINCIPALES</span>
+        <div class="controls"><span></span><span></span><span></span></div>
+      </div>
+      <div class="panel-body">
+        <div class="tools-wrap">
+
+          <!-- Metasploit -->
+          <div class="tool-card">
+            <img src="https://gdm-catalog-fmapi-prod.imgix.net/ProductLogo/17df60fe-5944-44ad-b73a-531294eea4a0.png?w=80&h=80&fit=max&dpr=3&auto=format&q=50"
+                 onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/38/Metasploit_logo_and_wordmark.png'"
+                 alt="Metasploit" />
+            <div class="tool-name" style="color:var(--red);">METASPLOIT</div>
+            <div class="tool-desc">Framework de explotación y pentesting</div>
+            <span class="tool-tag" style="color:var(--red);">EXPLOIT</span>
+          </div>
+
+          <!-- Burp Suite -->
+          <div class="tool-card">
+            <img src="https://assets.tryhackme.com/img/modules/burp-suite.png"
+                 onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Burp_Suite_Logo.png/120px-Burp_Suite_Logo.png'"
+                 alt="Burp Suite" />
+            <div class="tool-name" style="color:var(--yellow);">BURP SUITE</div>
+            <div class="tool-desc">Proxy para análisis de tráfico web</div>
+            <span class="tool-tag" style="color:var(--yellow);">WEB PROXY</span>
+          </div>
+
+          <!-- Nmap -->
+          <div class="tool-card">
+            <img src="https://nmap.org/images/nmap-logo-256x256.png"
+                 alt="Nmap" />
+            <div class="tool-name" style="color:var(--green);">NMAP</div>
+            <div class="tool-desc">Escáner de puertos y redes</div>
+            <span class="tool-tag" style="color:var(--green);">SCANNER</span>
+          </div>
+
+          <!-- Wireshark -->
+          <div class="tool-card">
+            <img src="https://images.icon-icons.com/1381/PNG/512/wireshark_94067.png"
+                 onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Wireshark_icon.svg/120px-Wireshark_icon.svg.png'"
+                 alt="Wireshark" />
+            <div class="tool-name" style="color:#4af;">WIRESHARK</div>
+            <div class="tool-desc">Análisis de paquetes de red</div>
+            <span class="tool-tag" style="color:#4af;">SNIFFER</span>
+          </div>
+
+          <!-- OWASP ZAP -->
+          <div class="tool-card">
+            <img src="https://tryhackme-images.s3.amazonaws.com/room-icons/b154b0d0ebaff4cb8148b63d7311c760.png"
+                 alt="OWASP ZAP" />
+            <div class="tool-name" style="color:var(--cyan);">OWASP ZAP</div>
+            <div class="tool-desc">Análisis dinámico de apps web</div>
+            <span class="tool-tag" style="color:var(--cyan);">DAST</span>
+          </div>
+
+          <!-- SonarQube -->
+          <div class="tool-card">
+            <img src="https://cdn.worldvectorlogo.com/logos/sonarqube-1.svg"
+                 onerror="this.src='https://cdn.worldvectorlogo.com/logos/sonarqube.svg'"
+                 alt="SonarQube" />
+            <div class="tool-name" style="color:var(--purple);">SONARQUBE</div>
+            <div class="tool-desc">Análisis estático de código</div>
+            <span class="tool-tag" style="color:var(--purple);">SAST</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid-2 -->
+
+  <!-- ══════════════ REFERENCIAS ══════════════ -->
+  <div class="panel" style="margin-bottom:16px;">
+    <div class="panel-bar">
+      <span>REFERENCIAS Y ESTÁNDARES</span>
+      <div class="controls"><span></span><span></span><span></span></div>
+    </div>
+    <div class="panel-body" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;">
+      <a class="tag green" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">↗ owasp.org/www-project-top-ten</a>
+      <a class="tag cyan"  href="https://cve.mitre.org/" target="_blank" rel="noopener">↗ cve.mitre.org</a>
+      <a class="tag yellow" href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">↗ nist.gov/cyberframework</a>
+      <a class="tag purple" href="https://www.iso.org/isoiec-27001-information-security.html" target="_blank" rel="noopener">↗ ISO 27001</a>
+      <a class="tag" href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">↗ OWASP ASVS</a>
+      <a class="tag" href="https://www.sonarsource.com/products/sonarqube/" target="_blank" rel="noopener">↗ SonarQube</a>
+      <a class="tag" href="https://snyk.io/" target="_blank" rel="noopener">↗ Snyk</a>
+      <a class="tag" href="https://www.vaultproject.io/" target="_blank" rel="noopener">↗ HashiCorp Vault</a>
+      <a class="tag" href="https://wazuh.com/" target="_blank" rel="noopener">↗ Wazuh / ELK / Splunk</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    [ FIN DE TRANSMISIÓN ] — INGENIERÍA DE SISTEMAS // SEGURIDAD INFORMÁTICA // GRUPO 1 - CIPAS 2
+    <span class="blink"> █</span>
+  </div>
+
+</div>
+</body>
+</html>
